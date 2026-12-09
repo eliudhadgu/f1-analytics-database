@@ -1,1 +1,1 @@
-# f1-analytics-database
+# F1 Fan Analytics Database - command-line application
