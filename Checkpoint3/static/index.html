@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 Fan Analytics</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">F1<span> / FAN ANALYTICS</span></a><span class="tag">SQLite workspace</span></header>
+<main>
+<div class="intro"><div><p class="eyebrow">THE NUMBERS BEHIND THE GRID</p><h1>Every result.<br>A different perspective.</h1><p class="subtitle">Explore seasons, compare teammates, and find where drivers shine.</p></div></div>
+<nav aria-label="Analytics sections">
+<button class="active" data-panel="rankings" aria-pressed="true">Points rankings</button><button data-panel="teammates" aria-pressed="false">Teammate comparison</button><button data-panel="circuits" aria-pressed="false">Circuit explorer</button><button data-panel="summary" aria-pressed="false">Season summary</button><button data-panel="sponsors" aria-pressed="false">Sponsors</button>
+</nav>
+<div id="message" role="status" aria-live="polite"></div>
+<section id="rankings" class="panel"><div class="section-head"><div><p class="eyebrow">SEASON PERFORMANCE</p><h2>Driver points rankings</h2></div></div><div class="controls"><div><label for="rankings-season">Season</label><select id="rankings-season" class="season-filter" disabled><option>Loading…</option></select></div></div><div id="ranking-table"></div></section>
+<section id="teammates" class="panel" hidden><div class="section-head"><div><p class="eyebrow">THE OTHER SIDE OF THE GARAGE</p><h2>Teammates, head to head</h2></div></div><p>Only races with results for both drivers on the same team count. A classified finish beats an unclassified result.</p><div class="controls"><div><label for="teammates-season">Season</label><select id="teammates-season" class="season-filter" disabled><option>Loading…</option></select></div><div><label for="pair">Team & driver pair</label><select id="pair" disabled></select></div></div><div id="comparison"></div><div id="shared-races"></div></section>
+<section id="circuits" class="panel" hidden><div class="section-head"><div><p class="eyebrow">FIND THEIR STRONGEST TRACKS</p><h2>Best circuit finishes</h2></div></div><p>Best finishes across all seasons. Tied best finishes use the earliest race date, then race ID. Unclassified finishes are excluded.</p><div class="controls"><div><label for="circuit-driver">Driver</label><select id="circuit-driver" class="driver" disabled></select></div></div><div id="circuit-table"></div></section>
+<section id="summary" class="panel" hidden><div class="section-head"><div><p class="eyebrow">ONE DRIVER. ONE SEASON.</p><h2>Driver season summary</h2></div></div><div class="controls"><div><label for="summary-season">Season</label><select id="summary-season" class="season-filter" disabled><option>Loading…</option></select></div><div><label for="summary-driver">Driver</label><select id="summary-driver" class="driver" disabled></select></div></div><div id="summary-content"></div></section>
+<section id="sponsors" class="panel" hidden><div class="section-head"><div><p class="eyebrow">TRY A DATABASE CHANGE</p><h2>Sponsors</h2></div></div><p>Add a sponsor, change its industry, then delete it. Changes persist in the working database. Existing sponsors are read-only here.</p><form id="add-sponsor"><div><label for="sponsor-name">Sponsor name</label><input id="sponsor-name" name="sponsor_name" placeholder="e.g. New Sponsor" required maxlength="100"></div><div><label for="sponsor-industry">Initial industry</label><input id="sponsor-industry" name="industry" placeholder="e.g. Technology" required maxlength="50"></div><button class="primary" type="submit">Add sponsor</button></form><div id="sponsor-table"></div><h3>Activity this session</h3><ol id="activity"><li>No changes yet.</li></ol></section>
+<footer>F1 FAN ANALYTICS <span>Local database interface / Checkpoint 3</span></footer>
+</main>
+</body></html>
