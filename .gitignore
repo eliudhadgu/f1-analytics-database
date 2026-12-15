@@ -1,0 +1,11 @@
+# Working copy of the database; holds local edits
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+.DS_Store
+.vscode/
+.idea/
